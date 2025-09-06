@@ -7,6 +7,16 @@ public static class MainLogic
         Console.Write(Environment.NewLine);
     }
 
+    private static void PrettyPrintList<T>(IEnumerable<T> list)
+    {
+        foreach (var x in list)
+        {
+            Console.Write($"{x} ");
+        }
+
+        PrintNewLine();
+    }
+
     private static void TestArrayList()
     {
         var arrayList = new ArrayList<int>();
@@ -71,11 +81,25 @@ public static class MainLogic
         Console.WriteLine($"{book1} {comparer.CompareToString(book1, book2)} {book2}");
     }
 
+
+    private static void TestSortComparer<T>(T[] array, IComparer<T> comparer)
+    {
+        Console.WriteLine("before sort:");
+        PrettyPrintList(array);
+
+        Array.Sort(array, comparer.Compare);
+
+        Console.WriteLine("after sort:");
+        PrettyPrintList(array);
+    }
+
     private static void TestComparers()
     {
         TestStringComparer();
         PrintNewLine();
         TestBookComparer();
+        PrintNewLine();
+        TestSortComparer(["1", "1234", "12", "1", "123", "1234567", "12345", "123456"], new StringComparer());
     }
 
     public static void RunLogic()

@@ -3,7 +3,6 @@
 public class ArrayList<T> : IList<T> where T : notnull
 {
     private T[] _array;
-    private int _capacity;
 
     public int Count { get; private set; }
 
@@ -12,8 +11,7 @@ public class ArrayList<T> : IList<T> where T : notnull
 
     public ArrayList()
     {
-        _capacity = InitialCapacity;
-        _array = new T[_capacity];
+        _array = new T[InitialCapacity];
     }
 
     public void Add(T item)
@@ -65,7 +63,7 @@ public class ArrayList<T> : IList<T> where T : notnull
 
     private void CheckForResize(int addition)
     {
-        if (Count + addition > _capacity)
+        if (Count + addition > _array.Length)
         {
             ResizeInternalArray();
         }
@@ -73,7 +71,6 @@ public class ArrayList<T> : IList<T> where T : notnull
 
     private void ResizeInternalArray()
     {
-        _capacity *= CapacityModifier;
-        Array.Resize(ref _array, _capacity);
+        Array.Resize(ref _array, _array.Length * CapacityModifier);
     }
 }

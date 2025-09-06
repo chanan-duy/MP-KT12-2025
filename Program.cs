@@ -26,10 +26,38 @@ public static class MainLogic
         }
     }
 
+    private static void TestLinkedList()
+    {
+        Console.WriteLine("testing linked list strings");
+        var list = new LinkedList<string>();
+        list.Add("a");
+        list.Add("b");
+        list.Add("c");
+
+        Console.WriteLine(list.Get(1));
+        list.Set(1, "d");
+        Console.WriteLine(list.Get(1));
+        PrintNewLine();
+
+        list.Remove("d");
+        Console.WriteLine(list.First?.Value);
+        Console.WriteLine(list.Last?.Value);
+        PrintNewLine();
+
+        list.Remove("a");
+        Console.WriteLine(list.First?.Value);
+        PrintNewLine();
+
+        list.Remove("c");
+        Console.WriteLine(list.First == null);
+        Console.WriteLine(list.Last == null);
+    }
+
     public static void RunLogic()
     {
         TestArrayList();
         PrintNewLine();
+        TestLinkedList();
     }
 }
 

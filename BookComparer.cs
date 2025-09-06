@@ -6,4 +6,14 @@ public class BookComparer : IComparer<Book>
     {
         return x.Price.CompareTo(y.Price);
     }
+
+    public string CompareToString(Book x, Book y)
+    {
+        return Compare(x, y) switch
+        {
+            0 => "==",
+            < 0 => "<",
+            > 0 => ">",
+        };
+    }
 }

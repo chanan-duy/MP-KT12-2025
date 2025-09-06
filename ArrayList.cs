@@ -37,6 +37,16 @@ public class ArrayList<T> : IList<T> where T : notnull
         Count -= 1;
     }
 
+    public T Get(int index)
+    {
+        if (index < 0 || index >= Count)
+        {
+            throw new IndexOutOfRangeException();
+        }
+
+        return _array[index];
+    }
+
     public void Set(int index, T item)
     {
         if (index < 0 || index >= Count)

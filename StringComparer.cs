@@ -6,4 +6,14 @@ public class StringComparer : IComparer<string>
     {
         return x.Length.CompareTo(y.Length);
     }
+
+    public string CompareToString(string x, string y)
+    {
+        return Compare(x, y) switch
+        {
+            0 => "==",
+            < 0 => "<",
+            > 0 => ">",
+        };
+    }
 }

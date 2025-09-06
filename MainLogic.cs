@@ -21,9 +21,13 @@ public static partial class MainLogic
     {
         TestArrayList();
         PrintNewLine();
+
         TestLinkedList();
         PrintNewLine();
+
         TestComparers();
         PrintNewLine();
+
+        TestFactories();
     }
 }

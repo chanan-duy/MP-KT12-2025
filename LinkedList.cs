@@ -14,10 +14,10 @@ public class LinkedListNode<T> where T : notnull
 
 public class LinkedList<T> : IList<T> where T : notnull
 {
-    public int Count { get; private set; }
-
     public LinkedListNode<T>? First { get; private set; }
     public LinkedListNode<T>? Last { get; private set; }
+
+    public int Count { get; private set; }
 
     public void Add(T item)
     {
@@ -33,6 +33,7 @@ public class LinkedList<T> : IList<T> where T : notnull
         }
 
         Last = newNode;
+        Count += 1;
     }
 
     public void Remove(T item)
@@ -60,19 +61,25 @@ public class LinkedList<T> : IList<T> where T : notnull
         {
             Last = node.Prev;
         }
+
+        Count -= 1;
     }
 
     public T Get(int index)
     {
-        throw new NotImplementedException();
+        var node = FindNodeByIndex(index);
+
+        return node.Value;
     }
 
     public void Set(int index, T item)
     {
-        throw new NotImplementedException();
+        var node = FindNodeByIndex(index);
+
+        node.Value = item;
     }
 
-    public LinkedListNode<T>? FindNode(T item)
+    private LinkedListNode<T>? FindNode(T item)
     {
         var node = First;
         while (node != null)
@@ -86,5 +93,25 @@ public class LinkedList<T> : IList<T> where T : notnull
         }
 
         return null;
+    }
+
+    private LinkedListNode<T> FindNodeByIndex(int index)
+    {
+        if (index < 0 || index >= Count)
+        {
+            throw new IndexOutOfRangeException();
+        }
+
+        var currentIndex = 0;
+
+        var node = First!;
+
+        while (currentIndex != index)
+        {
+            node = node!.Next;
+            currentIndex += 1;
+        }
+
+        return node!;
     }
 }

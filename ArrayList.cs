@@ -33,7 +33,7 @@ public class ArrayList<T> : IList<T> where T : notnull
 
         for (var i = index; i < Count - 1; i++)
         {
-            _array[index] = _array[index + 1];
+            _array[i] = _array[i + 1];
         }
 
         Count -= 1;

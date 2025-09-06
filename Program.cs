@@ -53,11 +53,34 @@ public static class MainLogic
         Console.WriteLine(list.Last == null);
     }
 
+    private static void TestStringComparer()
+    {
+        var comparer = new StringComparer();
+        const string s1 = "123456";
+        const string s2 = "12345678";
+
+        Console.WriteLine($"{s1} {comparer.CompareToString(s1, s2)} {s2}");
+    }
+
+    private static void TestBookComparer()
+    {
+    }
+
+    private static void TestComparers()
+    {
+        TestStringComparer();
+        PrintNewLine();
+        TestBookComparer();
+    }
+
     public static void RunLogic()
     {
         TestArrayList();
         PrintNewLine();
         TestLinkedList();
+        PrintNewLine();
+        TestComparers();
+        PrintNewLine();
     }
 }
 

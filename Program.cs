@@ -64,6 +64,11 @@ public static class MainLogic
 
     private static void TestBookComparer()
     {
+        var comparer = new BookComparer();
+        var book1 = new Book("b1", 123);
+        var book2 = new Book("b2", 312);
+
+        Console.WriteLine($"{book1} {comparer.CompareToString(book1, book2)} {book2}");
     }
 
     private static void TestComparers()

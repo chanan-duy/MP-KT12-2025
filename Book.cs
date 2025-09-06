@@ -10,4 +10,9 @@ public class Book
         Name = name;
         Price = price;
     }
+
+    public override string ToString()
+    {
+        return $"{Name} with {Price} price";
+    }
 }

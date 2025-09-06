@@ -10,4 +10,9 @@ public class Person
         Id = id;
         Name = name;
     }
+
+    public override string ToString()
+    {
+        return $"person - {Name} ({Id})";
+    }
 }
